@@ -1,0 +1,27 @@
+{
+  "name": "skybound-slingshot",
+  "private": true,
+  "type": "module",
+  "version": "1.5.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/sim.mjs",
+    "test:ui": "node tests/audio.mjs && node tests/volume.mjs && node tests/browser.mjs && node tests/pass.mjs && node tests/universe.mjs && node tests/intro.mjs",
+    "preview": "node tests/browser.mjs",
+    "cap:assets": "npx @capacitor/assets generate --assetPath resources --iconBackgroundColor '#1b8cff' --splashBackgroundColor '#0a2241'",
+    "cap:sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/haptics": "^7.0.5",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "esbuild": "0.28.2",
+    "playwright": "^1.55.0"
+  }
+}

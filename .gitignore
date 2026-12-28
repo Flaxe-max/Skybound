@@ -1,0 +1,12 @@
+node_modules/
+checks/
+www/
+android/
+ios/
+/Skybound-Source.zip
+/Sunlit Excursion.mp3
+/Launch Stinger.mp3
+*.apk
+*.ipa
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+{
+  "appId": "com.feware.skybound",
+  "appName": "Skybound",
+  "webDir": "www",
+  "backgroundColor": "#0a2241",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0a2241"
+  }
+}

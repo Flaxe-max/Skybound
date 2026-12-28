@@ -1,0 +1,155 @@
+{
+  "atlas": {
+    "image": "atlas.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "coordinates": "left, top, width, height in pixels",
+    "sprites": {
+      "sling": [
+        0,
+        0,
+        398,
+        416
+      ],
+      "plane": [
+        406,
+        0,
+        429,
+        416
+      ],
+      "coins": [
+        841,
+        0,
+        413,
+        416
+      ],
+      "gem": [
+        0,
+        426,
+        398,
+        401
+      ],
+      "chest": [
+        405,
+        426,
+        434,
+        401
+      ],
+      "ads": [
+        843,
+        426,
+        411,
+        401
+      ],
+      "shop": [
+        0,
+        837,
+        398,
+        417
+      ],
+      "card": [
+        403,
+        837,
+        435,
+        417
+      ],
+      "coin": [
+        842,
+        837,
+        412,
+        417
+      ]
+    }
+  },
+  "planes": {
+    "image": "planes.png",
+    "size": [
+      768,
+      768
+    ],
+    "quadrants": [
+      "uPlane1",
+      "uPlane2",
+      "uPlane3",
+      "uPlane4"
+    ]
+  },
+  "appIcon": {
+    "master": "../resources/icon-only.png",
+    "favicon": "favicon.ico",
+    "appleTouch": "apple-touch-icon.png",
+    "pwa": [
+      "app-icon-192.png",
+      "app-icon-512.png"
+    ]
+  },
+  "illustration": "hero.png",
+  "loading": "loading.png",
+  "brand": "feware.svg",
+  "audio": [
+    "audio/burst.wav",
+    "audio/clank.wav",
+    "audio/click.wav",
+    "audio/cloth.wav",
+    "audio/dirt.wav",
+    "audio/glint.wav",
+    "audio/latch.wav",
+    "audio/Launch Stinger.mp3",
+    "audio/lid.wav",
+    "audio/metal.wav",
+    "audio/skid.wav",
+    "audio/snap.wav",
+    "audio/stone.wav",
+    "audio/strain.wav",
+    "audio/Sunlit Excursion.mp3",
+    "audio/swipe.wav",
+    "audio/thump.wav",
+    "audio/wood.wav"
+  ],
+  "symbols": [
+    "icons/gear.svg",
+    "icons/lock.svg",
+    "icons/tick.svg",
+    "icons/pin.svg",
+    "icons/star.svg",
+    "icons/mark.svg",
+    "icons/multi.svg",
+    "icons/sound.svg",
+    "icons/music.svg",
+    "icons/vibrate.svg",
+    "icons/restore.svg",
+    "icons/globe.svg",
+    "icons/speed.svg",
+    "icons/prop.svg",
+    "icons/low-speed.svg",
+    "icons/got-propeller.svg"
+  ],
+  "rig": {
+    "source": "src/rig.js",
+    "forward": "-Z",
+    "up": "+Y",
+    "nose": [
+      0,
+      0,
+      -1.52
+    ],
+    "propeller": [
+      0,
+      0,
+      -1.615
+    ],
+    "blades": 3,
+    "wingLevels": {
+      "wings": 5,
+      "tail": 10,
+      "propeller": 15,
+      "biplane": 20,
+      "turbo": 25
+    },
+    "slingshot": {
+      "goldCord": 5
+    }
+  }
+}
