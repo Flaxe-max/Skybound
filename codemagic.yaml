@@ -1,0 +1,54 @@
+workflows:
+  ios-ipa:
+    name: Skybound iOS IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build web bundle
+        script: npm run build
+      - name: Prepare Capacitor iOS & App Icons
+        script: |
+          set -euo pipefail
+          npx cap add ios
+          npx @capacitor/assets generate --assetPath resources --ios --iconBackgroundColor '#1b8cff' --splashBackgroundColor '#0a2241'
+          npx cap sync ios
+          if [ -f "ios/App/Podfile" ] && [ ! -d "ios/App/App.xcworkspace" ]; then
+            (cd ios/App && pod install)
+          fi
+      - name: Configure portrait & fullscreen Info.plist
+        script: |
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :UIStatusBarHidden" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :UIViewControllerBasedStatusBarAppearance" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PLIST"
+      - name: Build unsigned iOS IPA
+        script: |
+          set -euo pipefail
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          else
+            xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          fi
+          mkdir -p ios/ipa/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/App.app ios/ipa/Payload/
+          (cd ios/ipa && zip -r ../../Skybound-iOS.ipa Payload)
+          ls -lh Skybound-iOS.ipa
+    artifacts:
+      - Skybound-iOS.ipa
